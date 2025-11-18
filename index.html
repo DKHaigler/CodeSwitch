@@ -1,0 +1,234 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-elixir.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-java.min.js"></script>
+    <title>Code Switcher</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__inner-left">
+                <div class="mobile-menu-icon">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <h1 class="header__title">CodeSwitch</h1>
+            </div>
+            <nav class="header__nav">
+                <a href="" class="header__link">About</a>
+                <a href="" class="header__link">Blog</a>
+                <a href="" class="header__link">Pricing</a>
+                <a href="" class="header__link">Changelog</a>
+                <a href="" class="header__link">Templates</a>
+                <a href="" class="header__link">Docs</a>
+                <a href="" class="header__link">Discord</a>
+            </nav>
+            <div class="deader_auth">
+                <button class="header__button header__button--create">Create Account</button>
+                <button class="header__button header__button--sign-in">Sign In</button>
+            </div>
+        </div>
+    </header>
+    
+    <section class="container">
+        <h2 class="container__title">Any language, any framework, always secure</h2>
+        <p class="container__desription">Integrate authentication into your APIs effortlessly with just a few lines of code. We offer SDKs for various languages and frameworks, alongside an intuitive REST API with a public OpenAPI specification.</p>
+        <div class="container__buttons">
+            <button class="container__button container__button--get-started">Get Started</button>
+            <button class="container__button container__button--view-docs"><span>Visit the docs</span><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="code-container-bg-blur"></div>
+        
+        <div class="code-container">
+            <div class="code-container__tabs">
+                
+                <button class="code-container__tab code-container__tab--active" data-languages="typescript">
+                    <i class="fab fa-js-square code-container__icon"></i>
+                    Typscript
+                </button>
+                <button class="code-container__tab" data-languages="python">
+                    <i class="fab fa-python code-container__icon"></i>
+                    Python
+                </button>
+                <button class="code-container__tab" data-languages="rust">
+                    <i class="fab fa-rust code-container__icon"></i>
+                    Rust
+                </button>
+                <button class="code-container__tab" data-languages="golang">
+                    <i class="fab fa-google code-container__icon"></i>
+                    Golang
+                </button>
+                <button class="code-container__tab" data-languages="curl">
+                    <i class="fab fa-terminal code-container__icon"></i>
+                    Curl
+                </button>
+                <button class="code-container__tab" data-languages="elixir">
+                    <i class="fab fa-pheonix-framework code-container__icon"></i>
+                    Elixir
+                </button>
+                <button class="code-container__tab" data-languages="java">
+                    <i class="fab fa-java code-container__icon"></i>
+                    Java
+                </button>
+            </div>
+            <div class="code-container__content">
+                <div class="copy-icon" onclick="copyCode()" role="button" tabindex="0" aria-label="Copy code to clipboard" title="Copy code to clipboard">
+                    <i class="fas fa-copy"></i>
+                </div>
+                <pre class="code-container__code code-container__code--typescript code-container__code--active line-numbers language-typescript">
+                    <code class="language-typescript">
+type Mood = "happy" | "tired" | "coding";
+                        
+const randomMood = (): Mood =>
+["happy", "tired", "coding"][Math.floor(Math.random() * 3)] as Mood;
+                        
+const echo = <T>(x: T) => ({ time: Date.now(), value: x });
+                            
+    class Bot {
+        mood = randomMood();
+        talk() {
+            return `Beep boop, I'm feeling ${this.mood}`;
+        }
+    }
+                            
+    console.log(echo(new Bot().talk()));
+                        </code>
+                    </pre>
+                    <pre class="code-container__code code-container__code--python line-numbers language-python">
+                        <code class="language-python">
+import random
+                            
+names = ["Alice", "Bob", "Charlie", "Kelsey"]
+moods = ["happy", "tired", "excited", "confused"]
+                            
+name = random.choice(names)
+mood = random.choice(moods)
+                            
+print(f"{name} is feeling {mood} today!")
+                        </code>
+                    </pre>
+                    <pre class="code-container__code code-container__code--rust line-numbers language-rust">
+                        <code class="language-rust">
+use rand::Rng;
+                            
+struct Dice;
+                            
+impl Dice {
+    fn roll() -> u8 {
+        rand::thread_rng().gen_range(1..=6)
+    }
+}
+                            
+fn main() {
+    let rolls: Vec<u8> = (0..3).map(|_| Dice::roll()).collect();
+        println!("You rolled: {:?}", rolls);
+    }
+                            </code>
+                        </pre>
+                        <pre class="code-container__code code-container__code--golang line-numbers language-go">
+                            <code class="language-go">
+package main
+                                
+import (
+    "fmt"
+    "math/rand"
+    "time"
+    )
+                                    
+    func main() {
+        rand.Seed(time.Now().UnixNano())
+        names := []string{"Rusty", "GoBot", "KelseyBot", "Byte"}
+        choice := names[rand.Intn(len(names))]
+        fmt.Printf("%s says: Let's build something cool!\n", choice)
+    }
+                                </code>
+                            </pre>
+                            <pre class="code-container__code code-container__code--curl line-numbers language-bash">
+                                <code class="language-bash">
+#!/bin/bash
+                                    
+name="Kelsey"
+response=$(curl -s "https://api.agify.io?name=$name")
+age=$(echo $response | jq '.age')
+count=$(echo $response | jq '.count')
+                                    
+echo "$name might be $age years old (based on $count samples)."
+                                </code>
+                            </pre>
+                            <pre class="code-container__code code-container__code--elixir line-numbers language-elixir">
+                                <code class="language-elixir">
+names = ["Alice", "Bob", "Charlie", "Kelsey"]
+                                    moods = ["happy", "tired", "excited", "confused"]
+
+name = Enum.random(names)
+                                    mood = Enum.random(moods)
+                                    
+IO.puts("#{name} is feeling #{mood} today!")
+                                </code>
+                            </pre>
+                            <pre class="code-container__code code-container__code--java line-numbers language-java">
+                                <code class="language-java">
+import java.util.*;
+                                    
+public class MoodBot {
+public static void main(String[] args) {
+String[] names = {"Alice", "Bob", "Charlie", "Kelsey"};
+String[] moods = {"happy", "tired", "excited", "confused"};
+        
+Random rand = new Random();
+String name = names[rand.nextInt(names.length)];
+String mood = moods[rand.nextInt(moods.length)];
+        
+System.out.println(name + " is feeling " + mood + " today!");
+        }
+}
+                    </code>
+                </pre>
+            </div>
+        </div>
+        <div class="open-source--secton">
+            <H3 class="section-subtitle">oss/acc</H3>
+            <h2 class="section-title">Open-source</h2>
+            <p class="section-description">We believe strongly in the value of open source: our codebase and development process is available to learn from and contribute to.</p>
+            <button class="github-button"><i class="fab fa-github"></i>View on GitHub</button>
+            <div class="gitpulse">
+                <img src="/styles/images/gitpulse.svg" alt="GitPulse">
+                <div class="gitPulse__bg"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer__inner">
+                <span>C</span>
+                <span>O</span>
+                <span>D</span>
+                <span>E</span>
+                <span>S</span>
+                <span>W</span>
+                <span>I</span>
+                <span>T</span>
+                <span>C</span>
+                <span>H</span>
+            </div>
+        </footer>
+    <script src="js/script.js"></script>
+    <script src="js/stars.js"></script>
+    <script>
+    document.querySelector('.mobile-menu-icon').addEventListener('click', function() {
+        document.querySelector('.header__nav').classList.toggle('active');
+    });
+    </script>
+    </section>
+</body>
+</html>
