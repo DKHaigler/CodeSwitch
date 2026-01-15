@@ -59,15 +59,16 @@ body {
 }
 
 .header__nav {
-    display: flex;
+    display: none;
     flex-direction: column;
     flex-wrap: wrap;
     padding-top: 1rem;
     gap: 1.5rem;
 }
 
-@media screen and (min-width: 526px) {
+@media screen and (min-width: 545px) {
     .header__nav {
+        display: flex;
         flex-direction: row;
     }
 }
@@ -134,16 +135,23 @@ body {
 }
 
 .mobile-menu-icon {
-    display: block;
+    display: none;
     cursor: pointer;
     font-size: 24px;
     margin-right: 20px;
     color: #fff;
 }
 
+@media screen and (max-width : 545px) {
+    .mobile-menu-icon {
+        display: block;
+    }
+    
+}
+
 .container {
     position: relative;
-    top: 50rem;
+    top: 60rem;
     text-align: center;
     width: 100%;
     max-width: 1200px;
@@ -283,7 +291,7 @@ button.container__button--view-docs span {
     border-radius: 10px;
     padding: 25px 0 0 0;
     width: 100%;
-    max-width: 375px;
+    max-width: 325px;
     margin: 120px auto 0 auto;
 }
 

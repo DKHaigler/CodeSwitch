@@ -19,6 +19,15 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
+    // Mobile Menu
+
+    const menuToggle = document.querySelector(".mobile-menu-icon")
+    const navLinks = document.querySelector("header_nav")
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    })
+
 // Footer animation
     const footer = document.querySelector('.footer__inner');
     const footerSpans = footer.querySelectorAll('span');
